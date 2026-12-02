@@ -1,13 +1,41 @@
 [gd_scene format=3 uid="uid://bwjs7fi5gntbc"]
 
-[ext_resource type="Script" uid="uid://ojh68g4tqwms" path="res://Scripts/game.gd" id="1_xkndl"]
-[ext_resource type="PackedScene" uid="uid://b1t84gkjmhe5y" path="res://Scenes/birdy.tscn" id="2_xkndl"]
+[ext_resource type="Script" uid="uid://ojh68g4tqwms" path="res://Scripts/game.gd" id="1_gl6un"]
+[ext_resource type="PackedScene" uid="uid://b1t84gkjmhe5y" path="res://Scenes/birdy.tscn" id="2_kldst"]
+[ext_resource type="PackedScene" uid="uid://3bo7rgyi1a5p" path="res://Scenes/breakable_panel.tscn" id="3_b2bpf"]
+[ext_resource type="Script" uid="uid://bq4g46a1pnx41" path="res://Scripts/breakable_panel.gd" id="4_7lihs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uashs"]
+size = Vector2(32, 140)
 
 [node name="Game" type="Node2D" unique_id=981446764]
-script = ExtResource("1_xkndl")
+script = ExtResource("1_gl6un")
 
-[node name="Birdy" parent="." unique_id=2141245410 instance=ExtResource("2_xkndl")]
+[node name="Birdy" parent="." unique_id=2141245410 instance=ExtResource("2_kldst")]
 
 [node name="Gates" type="Node2D" parent="." unique_id=660208236]
+
+[node name="TestPanel" parent="Gates" unique_id=1388194896 instance=ExtResource("3_b2bpf")]
+position = Vector2(700, 300)
+script = ExtResource("4_7lihs")
+panel_size = Vector2(28, 120)
+
+[node name="TestArmored" parent="Gates" unique_id=1203326821 instance=ExtResource("3_b2bpf")]
+position = Vector2(700, 480)
+script = ExtResource("4_7lihs")
+max_hp = 2
+panel_size = Vector2(28, 120)
+
+[node name="TestWall" type="StaticBody2D" parent="Gates" unique_id=1561767163]
+position = Vector2(950, 200)
+collision_mask = 0
+script = ExtResource("4_7lihs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gates" unique_id=802786681]
+shape = SubResource("RectangleShape2D_uashs")
+
+[node name="Visual" type="Polygon2D" parent="Gates" unique_id=850911403]
+color = Color(0.35686275, 0.4, 0.4509804, 1)
+polygon = PackedVector2Array(-16, -70, 16, -70, 16, 70, -16, 70)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=1420922266]
