@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b1t84gkjmhe5y"]
+
+[ext_resource type="Script" uid="uid://dnyq5snqywpti" path="res://Scripts/birdy.gd" id="1_qath0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qadrp"]
+radius = 11.0
+
+[node name="Birdy" type="CharacterBody2D" unique_id=2141245410]
+collision_layer = 2
+collision_mask = 9
+script = ExtResource("1_qath0")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=444155586]
+color = Color(0.9490196, 0.7882353, 0.29803923, 1)
+polygon = PackedVector2Array(-14, -10, 16, 0, -14, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=962190617]
+shape = SubResource("CircleShape2D_qadrp")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1532686935]
+position = Vector2(18, 0)

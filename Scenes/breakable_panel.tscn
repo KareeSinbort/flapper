@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://3bo7rgyi1a5p"]
+
+[ext_resource type="Script" uid="uid://bq4g46a1pnx41" path="res://Scripts/breakable_panel.gd" id="1_lq3fk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uashs"]
+size = Vector2(28, 90)
+
+[node name="BreakablePanel" type="AnimatableBody2D" unique_id=1388194896]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_lq3fk")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1285410705]
+color = Color(0.30980393, 0.7647059, 0.6313726, 1)
+polygon = PackedVector2Array(-14, -45, 14, -45, 14, 45, -14, 45)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=990701941]
+shape = SubResource("RectangleShape2D_uashs")

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bwjs7fi5gntbc"]
+
+[ext_resource type="Script" uid="uid://ojh68g4tqwms" path="res://Scripts/game.gd" id="1_xkndl"]
+[ext_resource type="PackedScene" uid="uid://b1t84gkjmhe5y" path="res://Scenes/birdy.tscn" id="2_xkndl"]
+
+[node name="Game" type="Node2D" unique_id=981446764]
+script = ExtResource("1_xkndl")
+
+[node name="Birdy" parent="." unique_id=2141245410 instance=ExtResource("2_xkndl")]
+
+[node name="Gates" type="Node2D" parent="." unique_id=660208236]
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=1420922266]
